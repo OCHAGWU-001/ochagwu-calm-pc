@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCHAGWU Calm PC — by Isaac Ochagwu Ijachi</title>
+<style>
+:root{--bg:#0b2e2a;--card:#fff;--ink:#12211f;--mut:#5b6b68;--acc:#0e9f7a;--acc2:#0b7285;--line:#dce8e4;--soft:#eef6f3;--gold:#b45309}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(160deg,#0b2e2a,#0b7285 135%);color:var(--ink);min-height:100vh}
+html.christmas-season body{background:linear-gradient(160deg,#052e16,#7f1d1d 140%)}
+.seasonal-banner{background:#b91c1c;color:#fff;text-align:center;padding:8px;font-weight:600}
+.seasonal-snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.seasonal-snow span{position:absolute;top:-24px;color:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh)}}
+@media(prefers-reduced-motion:reduce){.seasonal-snow{display:none}}
+header{color:#fff;padding:20px 20px 6px;max-width:1180px;margin:auto}
+header h1{margin:0;font-size:32px}header p{margin:5px 0 10px;opacity:.9;max-width:820px;line-height:1.45}
+.wrap{max-width:1180px;margin:auto;padding:10px 16px 40px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.tabs button{border:0;border-radius:99px;padding:9px 15px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.16);color:#fff;font-size:14px}
+.tabs button.on{background:#fff;color:var(--bg)}
+.card{background:var(--card);border-radius:16px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.25);margin-bottom:16px}
+.card h2{margin:2px 0 8px;font-size:19px}.card h3{margin:14px 0 6px;font-size:15px}
+.mut{color:var(--mut)}small{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tile{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--soft)}
+.tile .score{font-size:34px;font-weight:800}
+.light{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px}
+.light.green{background:#16a34a}.light.amber{background:#f59e0b}.light.red{background:#dc2626}.light.unknown{background:#94a3b8}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.btn{border:0;border-radius:11px;padding:11px 15px;font-weight:700;cursor:pointer;font-size:14px;background:var(--soft);color:var(--ink)}
+.btn.primary{background:var(--acc);color:#fff}.btn.blue{background:var(--acc2);color:#fff}
+.btn.gold{background:linear-gradient(90deg,#f59e0b,#f97316);color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+input[type=text],input[type=search],input[type=number],select{padding:11px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:#fff;color:var(--ink)}
+input[type=search]{width:100%}
+.row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.row:last-child{border-bottom:0}
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:800;white-space:nowrap}
+.badge.calm,.badge.low{background:#d1fae5;color:#065f46}.badge.on,.badge.high{background:#fee2e2;color:#991b1b}
+.badge.unknown,.badge.medium{background:#fef3c7;color:#92400e}
+details{margin-top:6px}summary{cursor:pointer;color:var(--acc2);font-weight:700;font-size:13px}
+details p{margin:6px 0;font-size:14px;line-height:1.5}
+.notice{border-left:5px solid var(--acc);background:var(--soft);padding:12px 14px;border-radius:10px;line-height:1.5}
+.notice.warn{border-color:#f59e0b}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.premium-hero{background:linear-gradient(135deg,#78350f,#b45309);color:#fff;border-radius:16px;padding:20px}
+.premium-hero h2{color:#fff}.premium-hero .price{font-size:36px;font-weight:800}
+footer{color:#d7ece7;text-align:center;padding:0 16px 30px;font-size:13px;line-height:1.6}
+[hidden]{display:none!important}
+@media(max-width:640px){header h1{font-size:25px}.row{flex-direction:column}}
+</style></head><body>
+<header>
+<h1>🌿 OCHAGWU Calm PC <span id="editionBadge"></span></h1>
+<p>See what is eating your disk space, find files instantly, and calm Windows
+promotions — safely, in plain English, with undo for everything.
+No admin. No account. Nothing changes without your say-so.</p>
+<p id="modeLine" class="mut" style="color:#cfe8e1"></p>
+</header>
+<div class="wrap">
+<nav class="tabs" id="tabs">
+<button data-tab="audit" class="on">Calm audit</button>
+<button data-tab="folders">Folder sizes</button>
+<button data-tab="search">Instant search</button>
+<button data-tab="startup">Startup apps</button>
+<button data-tab="promos">Promotions</button>
+<button data-tab="undo">Undo log</button>
+<button data-tab="premium">⭐ Premium</button>
+</nav>
+
+<section class="card" data-panel="audit">
+<h2>Your calm audit</h2>
+<p class="mut">Traffic lights for promotions, startup load and disk breathing
+room. Every item is explained: what it does, the risk, and how to undo it.</p>
+<div class="btnrow"><button class="btn primary" id="runAudit">Run audit on this PC</button>
+<button class="btn" id="exportBtn">Export report</button></div>
+<div id="auditOut"><p class="mut">Press “Run audit”. Calm PC only reads settings —
+it changes nothing.</p></div>
+</section>
+
+<section class="card" data-panel="folders" hidden>
+<h2>Folder sizes — what is eating your space?</h2>
+<p class="mut">File Explorer still cannot show folder sizes. Pick a folder or
+drive and Calm PC adds it up for you, biggest first. Read-only scan;
+folders Windows will not let us read are counted and reported, never forced.</p>
+<div class="btnrow">
+<button class="btn primary" id="pickFolder">Choose a folder to scan</button>
+<input type="file" id="dirInput" webkitdirectory multiple hidden>
+</div>
+<div id="folderOut"><p class="mut">No scan yet.</p></div>
+<div id="dupOut"></div>
+</section>
+
+<section class="card" data-panel="search" hidden>
+<h2>Instant filename search</h2>
+<p class="mut">Search your own folders by filename — fast and local, with no
+web results and no Store suggestions mixed in.</p>
+<div class="btnrow"><button class="btn primary" id="buildIndex">Index my folders</button>
+<span class="mut" id="indexStatus">Not indexed yet.</span></div>
+<input type="search" id="searchBox" placeholder="Type a filename, e.g. invoice" aria-label="Search filenames">
+<div id="searchOut" style="margin-top:10px"></div>
+</section>
+
+<section class="card" data-panel="startup" hidden>
+<h2>Apps that start with Windows</h2>
+<p class="mut">Plain impact labels. Turning a startup app off never uninstalls
+it — it just waits until you open it yourself. Windows keeps the switches in
+Settings, and Calm PC takes you straight there.</p>
+<div class="btnrow"><button class="btn primary" id="loadStartup">List my startup apps</button>
+<button class="btn blue" data-settings="ms-settings:startupapps">Open Startup settings</button></div>
+<div id="startupOut"><p class="mut">No list yet.</p></div>
+</section>
+
+<section class="card" data-panel="promos" hidden>
+<h2>Promotions &amp; suggestions check</h2>
+<p class="mut">Copilot button, Widgets, Search highlights, Start
+recommendations and friends — checked honestly, explained plainly, with a
+direct link to the right Windows Settings page for each one.</p>
+<div class="btnrow"><button class="btn primary" id="checkPromos">Check my PC</button>
+<span id="promoActions"></span></div>
+<div id="promoOut"><p class="mut">No check yet.</p></div>
+</section>
+
+<section class="card" data-panel="undo" hidden>
+<h2>Undo log — preview before anything happens</h2>
+<p class="mut">Every change Calm PC could ever make, listed with exactly how
+to undo it, <strong>before</strong> anything is applied. Nothing on this page
+changes your PC.</p>
+<div id="undoOut"></div>
+<h3>Changes Calm PC has made on this PC</h3>
+<div id="undoMade"><p class="mut">None. Calm PC has changed nothing.</p></div>
+</section>
+
+<section data-panel="premium" hidden>
+<div class="premium-hero">
+<h2>⭐ OCHAGWU Calm PC Premium</h2>
+<div class="price">$0.99 <small style="color:#fde68a">one-off — no subscription, ever</small></div>
+<p>Premium is not just “remove ads” (the free version has no ads today).
+Premium does the work for you, safely:</p>
+<ul>
+<li><strong>One-click reversible fixes</strong> for every promotion above — plus <strong>Restore all</strong> to put everything back exactly as it was.</li>
+<li><strong>Calm / Focus / Gaming profiles</strong> — one tap calms a whole set of settings.</li>
+<li><strong>Duplicate &amp; large-old-file finder</strong> — delete goes to the Recycle Bin only, never permanent.</li>
+<li><strong>Auto light/dark schedule</strong> for Windows theme.</li>
+<li><strong>Battery &amp; background report</strong> — what is using memory right now.</li>
+<li><strong>Exportable report</strong> you can keep or share with whoever helps you with your PC.</li>
+</ul>
+<div id="premiumAction"></div>
+</div>
+<div class="card" style="margin-top:16px" id="premiumTools" hidden>
+<h2>Premium tools</h2>
+<div class="btnrow">
+<button class="btn gold" data-profile="calm">Apply Calm profile</button>
+<button class="btn gold" data-profile="focus">Apply Focus profile</button>
+<button class="btn gold" data-profile="gaming">Apply Gaming profile</button>
+<button class="btn primary" id="restoreAll">Restore all (undo everything)</button>
+</div>
+<h3>Auto light / dark schedule</h3>
+<p class="mut">While Calm PC is open, it switches the Windows theme at your
+times. (Windows has no built-in schedule; Calm PC must be running.)</p>
+<label>Light from <input type="number" id="lightFrom" min="0" max="23" value="7" style="width:70px"></label>
+<label>Dark from <input type="number" id="darkFrom" min="0" max="23" value="19" style="width:70px"></label>
+<button class="btn" id="themeNow">Apply theme for this hour now</button>
+<span class="mut" id="themeStatus"></span>
+<h3>Battery &amp; background report</h3>
+<div class="btnrow"><button class="btn primary" id="batteryBtn">Run battery &amp; background report</button></div>
+<div id="batteryOut"></div>
+</div>
+</section>
+</div>
+<footer>OCHAGWU Calm PC v1.0 · By Isaac Ochagwu Ijachi 🇳🇬<br>
+Safe lane only: no admin, no shell hooks, no disabling updates or security,
+no removing system components. Every change is per-user, consented and reversible.<br>
+Press F11 for fullscreen, Esc to leave it.</footer>
+
+<script>window.OCHAGWU_PREMIUM_CONFIG={priceUsd:0.99,productId:"premium",mgUnits:{},addonStoreId:null,separatePremiumStoreId:null,freeFeatures:["audit","folder-sizes","search","startup-list","promotions-check","undo-preview"]};</script>
+<script src="calm-core.js"></script>
+<script src="seasonal.js"></script>
+<script src="neutralino.js"></script>
+<script>
+(function(){
+'use strict';
+var C=window.CalmCore, cfg=window.OCHAGWU_PREMIUM_CONFIG||{};
+var premium=!!cfg.separatePremium;
+var native=typeof window.Neutralino!=='undefined';
+if(native){try{Neutralino.init();}catch(e){native=false;}}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+$('editionBadge').textContent=premium?'— Premium edition':'';
+$('modeLine').textContent=native?'Running as the Windows app: checks below read your real PC (read-only until you confirm a Premium fix).'
+ :'Preview in a browser: pick a real folder to scan/search it, or explore with clearly-labelled sample data. The Windows app reads your real settings.';
+
+/* Tabs + fullscreen */
+$('tabs').addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll('#tabs button').forEach(function(x){x.classList.toggle('on',x===b);});
+ document.querySelectorAll('[data-panel]').forEach(function(p){p.hidden=p.dataset.panel!==b.dataset.tab;});
+});
+document.addEventListener('keydown',function(e){
+ if(e.key==='F11'){e.preventDefault();
+   if(document.fullscreenElement)document.exitFullscreen();
+   else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();}
+ if(e.key==='Escape'&&document.fullscreenElement)document.exitFullscreen();
+});
+
+/* ---------- Native bridge (PowerShell, JSON out) ---------- */
+function psEncode(script){
+ var bytes=[];for(var i=0;i<script.length;i++){var c=script.charCodeAt(i);bytes.push(c&255,(c>>8)&255);}
+ var bin='';bytes.forEach(function(b){bin+=String.fromCharCode(b);});return btoa(bin);
+}
+function runPS(script){
+ if(!native)return Promise.reject(new Error('Windows app required'));
+ return Neutralino.os.execCommand('powershell -NoProfile -NonInteractive -EncodedCommand '+psEncode(script))
+  .then(function(r){
+    var out=(r.stdOut||'').trim();
+    if(!out)throw new Error((r.stdErr||'PowerShell returned nothing').trim());
+    return JSON.parse(out);
+  });
+}
+function regReadScript(){
+ var items=C.PROMOTIONS.map(function(p){
+  return '@{id="'+p.id+'";path="'+p.regPath.replace('HKCU\\','HKCU:\\')+'";name="'+p.regName+'"}';
+ }).join(',');
+ return '$items=@('+items+');$r=@{};foreach($i in $items){$v=$null;try{$v=(Get-ItemProperty -Path $i.path -Name $i.name -ErrorAction Stop).($i.name)}catch{};$r[$i.id]=$v};$r|ConvertTo-Json -Compress';
+}
+function regWriteScript(item,value){ /* value null = remove (back to default) */
+ var path=item.regPath.replace('HKCU\\','HKCU:\\');
+ if(value===null)return 'Remove-ItemProperty -Path "'+path+'" -Name "'+item.regName+'" -ErrorAction SilentlyContinue;@{ok=$true}|ConvertTo-Json -Compress';
+ return 'if(-not(Test-Path "'+path+'")){New-Item -Path "'+path+'" -Force|Out-Null};'+
+  'Set-ItemProperty -Path "'+path+'" -Name "'+item.regName+'" -Value '+Number(value)+' -Type DWord;@{ok=$true}|ConvertTo-Json -Compress';
+}
+function openSettings(uri){
+ if(native&&Neutralino.os.open){Neutralino.os.open(uri).catch(function(){});}
+ else{window.location.href=uri;}
+}
+document.addEventListener('click',function(e){
+ var b=e.target.closest('[data-settings]');if(b)openSettings(b.dataset.settings);
+});
+
+/* ---------- State ---------- */
+var promoValues=null; /* {id:value|null} once checked */
+var lastAudit=null,lastFiles=[],searchIndex=[];
+function undoLog(){try{return JSON.parse(localStorage.getItem('calmpc_undo')||'[]');}catch(e){return[];}}
+function saveUndoLog(log){try{localStorage.setItem('calmpc_undo',JSON.stringify(log));}catch(e){}}
+
+var SAMPLE={ /* clearly-labelled browser preview data */
+ values:{'copilot-button':1,'widgets':1,'search-highlights':1,'start-recommendations':1,
+  'settings-suggestions':1,'lockscreen-tips':0,'explorer-sync-ads':1,'advertising-id':1,
+  'tailored-experiences':1,'app-launch-tracking':1,'silent-installed-apps':1},
+ startup:[{name:'Microsoft Teams',command:'Teams.exe'},{name:'Spotify',command:'Spotify.exe'},
+  {name:'OneDrive',command:'OneDrive.exe'},{name:'Realtek Audio',command:'RtkAudUService.exe'},
+  {name:'Discord',command:'Discord.exe'},{name:'Zoom',command:'Zoom.exe'},
+  {name:'SecurityHealth',command:'SecurityHealthSystray.exe'},{name:'Steam',command:'steam.exe'},
+  {name:'WhatsApp',command:'WhatsApp.exe'},{name:'Slack',command:'slack.exe'},
+  {name:'Adobe Creative Cloud',command:'Creative Cloud.exe'},{name:'Bluetooth helper',command:'bt.exe'}],
+ diskFreePct:11.4
+};
+function sampleNote(){return native?'':'<div class="notice warn"><strong>Sample data</strong> — this browser preview cannot read Windows settings. The Windows app shows your real PC here.</div>';}
+
+/* ---------- Audit ---------- */
+function renderAudit(facts){
+ lastAudit=C.audit(facts);
+ var a=lastAudit;
+ var html=sampleNote()+'<div class="grid"><div class="tile"><div class="mut">Overall calm score</div>'+
+  '<div class="score"><span class="light '+a.light+'"></span>'+(a.overall===null?'—':a.overall+'<small> / 100</small>')+'</div>'+
+  '<div class="mut">'+(a.overall===null?'Nothing measured yet.':a.overall>=75?'Nicely calm.':a.overall>=45?'Some noise to calm.':'Plenty of noise — Calm PC can help.')+'</div></div>';
+ a.sections.forEach(function(s){
+  html+='<div class="tile"><div class="mut">'+esc(s.title)+'</div><div class="score"><span class="light '+s.light+'"></span>'+s.score+'<small> / 100</small></div>'+
+   '<div class="bar"><i style="width:'+s.score+'%"></i></div><div>'+esc(s.detail)+'</div></div>';
+ });
+ $('auditOut').innerHTML=html+'</div>';
+}
+$('runAudit').addEventListener('click',function(){
+ if(!native){promoValues=SAMPLE.values;renderAudit({promotionsOn:countOn(SAMPLE.values),
+   promotionsTotal:C.PROMOTIONS.length,startupCount:SAMPLE.startup.length,diskFreePct:SAMPLE.diskFreePct});
+   renderPromos();renderUndo();return;}
+ $('auditOut').innerHTML='<p class="mut">Reading your settings…</p>';
+ var disk='$d=Get-CimInstance Win32_LogicalDisk -Filter "DeviceID=\'$env:SystemDrive\'";'+
+  '@{freePct=[math]::Round(100*$d.FreeSpace/$d.Size,1)}|ConvertTo-Json -Compress';
+ Promise.all([runPS(regReadScript()),runPS(startupScript()),runPS(disk)]).then(function(r){
+  promoValues=r[0];
+  renderAudit({promotionsOn:countOn(r[0]),promotionsTotal:C.PROMOTIONS.length,
+   startupCount:r[1].length,diskFreePct:r[2].freePct});
+  renderStartup(r[1]);renderPromos();renderUndo();
+ }).catch(function(err){$('auditOut').innerHTML='<div class="notice warn">Audit could not finish: '+esc(err.message)+'</div>';});
+});
+function countOn(values){return C.PROMOTIONS.filter(function(p){return C.promotionState(p,values[p.id])==='on';}).length;}
+
+/* ---------- Promotions ---------- */
+function renderPromos(){
+ if(!promoValues){$('promoOut').innerHTML='<p class="mut">No check yet.</p>';return;}
+ var html=sampleNote();
+ C.PROMOTIONS.forEach(function(p){
+  var st=C.promotionState(p,promoValues[p.id]);
+  html+='<div class="row"><div style="flex:1"><strong>'+esc(p.title)+'</strong> '+
+   '<span class="badge '+st+'">'+(st==='calm'?'Calm':st==='on'?'On':'Unknown')+'</span>'+
+   '<details><summary>What it does · risk · how to undo</summary>'+
+   '<p><strong>What:</strong> '+esc(p.what)+'</p><p><strong>Risk:</strong> '+esc(p.risk)+'</p>'+
+   '<p><strong>Undo:</strong> '+esc(p.undo)+'</p></details></div>'+
+   '<div class="btnrow" style="margin:0"><button class="btn blue" data-settings="'+p.settingsUri+'">Open Settings</button>'+
+   (premium&&st==='on'?'<button class="btn gold" data-fix="'+p.id+'">Calm it (Premium)</button>':'')+
+   '</div></div>';
+ });
+ $('promoOut').innerHTML=html;
+}
+$('checkPromos').addEventListener('click',function(){
+ if(!native){promoValues=SAMPLE.values;renderPromos();renderUndo();return;}
+ $('promoOut').innerHTML='<p class="mut">Checking…</p>';
+ runPS(regReadScript()).then(function(v){promoValues=v;renderPromos();renderUndo();})
+  .catch(function(e){$('promoOut').innerHTML='<div class="notice warn">'+esc(e.message)+'</div>';});
+});
+
+/* Premium one-click fix + restore (real HKCU writes, undo-logged) */
+function applyFix(item){
+ var from=promoValues?promoValues[item.id]:null;
+ var write=native?runPS(regWriteScript(item,item.calmValue)):Promise.resolve({ok:true});
+ return write.then(function(){
+  var log=undoLog();
+  log.push({id:item.id,title:item.title,from:(from===null||from===undefined?'Windows default':from),
+   fromValue:(from===undefined?null:from),to:item.calmValue,at:new Date().toISOString(),undo:item.undo});
+  saveUndoLog(log);
+  if(promoValues)promoValues[item.id]=item.calmValue;
+ });
+}
+document.addEventListener('click',function(e){
+ var b=e.target.closest('[data-fix]');if(!b)return;
+ var item=C.promotionById(b.dataset.fix);
+ if(!confirm('Calm "'+item.title+'"?\n\n'+item.what+'\nRisk: '+item.risk+'\nUndo: '+item.undo))return;
+ b.disabled=true;
+ applyFix(item).then(function(){renderPromos();renderUndo();})
+  .catch(function(err){b.disabled=false;alert('Could not apply: '+err.message);});
+});
+document.querySelectorAll('[data-profile]').forEach(function(b){
+ b.addEventListener('click',function(){
+  var prof=C.PROFILES[b.dataset.profile];
+  var todo=prof.ids.map(C.promotionById).filter(function(p){
+   return !promoValues||C.promotionState(p,promoValues[p.id])==='on';});
+  if(!todo.length){alert(prof.title+' profile: everything in it is already calm.');return;}
+  if(!confirm('Apply the '+prof.title+' profile? '+todo.length+' setting(s) will be calmed. Every change is logged and Restore all undoes it.'))return;
+  if(!promoValues)promoValues={};
+  todo.reduce(function(chain,item){return chain.then(function(){return applyFix(item);});},Promise.resolve())
+   .then(function(){renderPromos();renderUndo();alert(prof.title+' profile applied. Restore all is in Premium tools.');})
+   .catch(function(err){alert('Stopped: '+err.message);renderPromos();renderUndo();});
+ });
+});
+$('restoreAll').addEventListener('click',function(){
+ var log=undoLog();
+ if(!log.length){alert('Nothing to restore — Calm PC has made no changes.');return;}
+ if(!confirm('Restore '+log.length+' change(s) to exactly how they were before Calm PC touched them?'))return;
+ var chain=Promise.resolve();
+ log.slice().reverse().forEach(function(u){
+  chain=chain.then(function(){
+   var item=C.promotionById(u.id);
+   var write=native?runPS(regWriteScript(item,u.fromValue)):Promise.resolve({ok:true});
+   return write.then(function(){if(promoValues)promoValues[u.id]=u.fromValue;});
+  });
+ });
+ chain.then(function(){saveUndoLog([]);renderPromos();renderUndo();alert('Restored. Your settings are back as they were.');})
+  .catch(function(err){alert('Restore stopped: '+err.message+' — the undo log is kept so you can retry.');});
+});
+
+/* ---------- Undo preview ---------- */
+function renderUndo(){
+ var rows=C.undoPreview(promoValues||{});
+ var html=(promoValues?'':'<div class="notice">Run the audit or promotions check first to see your current values; below is the full preview either way.</div>')+
+  '<table><tr><th>Setting</th><th>Now</th><th>What Premium would change</th><th>How to undo</th></tr>';
+ rows.forEach(function(r){
+  html+='<tr><td><strong>'+esc(r.title)+'</strong></td><td><span class="badge '+r.currentState+'">'+r.currentState+'</span></td><td>'+esc(r.change)+'</td><td>'+esc(r.undo)+'</td></tr>';
+ });
+ $('undoOut').innerHTML=html+'</table>';
+ var log=undoLog();
+ $('undoMade').innerHTML=log.length?log.map(function(u){
+   return '<div class="row"><div><strong>'+esc(u.title)+'</strong><br><small>'+esc(u.at)+' · '+esc(u.from)+' → '+esc(u.to)+' · Undo: '+esc(u.undo)+'</small></div></div>';
+  }).join('')+(premium?'':'<p class="mut">Restore all lives in Premium tools.</p>')
+  :'<p class="mut">None. Calm PC has changed nothing.</p>';
+}
+renderUndo();
+
+/* ---------- Folder sizes ---------- */
+function renderFolderScan(files,label,skipped){
+ lastFiles=files;
+ var agg=C.aggregateFiles(files,15);
+ var html='<p><strong>'+esc(label)+'</strong> — '+agg.fileCount.toLocaleString()+' files, '+
+  C.formatBytes(agg.totalBytes)+' total'+(skipped?'; '+skipped+' folder(s) could not be read (permission) and were skipped, not forced':'')+'.</p>';
+ html+='<h3>Biggest folders</h3>';
+ agg.topFolders.forEach(function(f){
+  html+='<div class="row"><div style="flex:1"><strong>'+esc(f.name)+'</strong> <small>'+f.files.toLocaleString()+' files</small>'+
+   '<div class="bar"><i style="width:'+Math.max(1,f.pct)+'%"></i></div></div><strong>'+C.formatBytes(f.size)+'</strong></div>';
+ });
+ html+='<h3>Biggest files</h3>';
+ agg.topFiles.forEach(function(f){
+  html+='<div class="row"><div style="flex:1">'+esc(f.path)+'</div><strong>'+C.formatBytes(f.size)+'</strong></div>';
+ });
+ $('folderOut').innerHTML=html;
+ renderDuplicates(files);
+}
+function renderDuplicates(files){
+ if(!premium){
+  $('dupOut').innerHTML='<div class="notice" style="margin-top:14px">⭐ <strong>Premium</strong> adds a duplicate &amp; large-old-file finder on this scan (Recycle-Bin-only delete) — $0.99 one-off, see the Premium tab.</div>';
+  return;
+ }
+ var dups=C.duplicateCandidates(files),old=C.largeOldFiles(files,Date.now());
+ var html='<h3>⭐ Premium: duplicates &amp; large old files</h3>';
+ if(!dups.length&&!old.length)html+='<p class="mut">No duplicate candidates and no large old files in this scan. Tidy!</p>';
+ dups.slice(0,20).forEach(function(d){
+  html+='<div class="row"><div style="flex:1"><strong>'+d.files.length+' copies</strong> of '+esc(d.files[0].name)+
+   '<br><small>'+d.files.map(function(f){return esc(f.path);}).join('<br>')+'</small></div>'+
+   '<strong>'+C.formatBytes(d.wastedBytes)+' wasted</strong></div>';
+ });
+ old.slice(0,20).forEach(function(f){
+  html+='<div class="row"><div style="flex:1">'+esc(f.path)+'<br><small>Last changed '+new Date(f.modified).toLocaleDateString()+'</small></div>'+
+   '<strong>'+C.formatBytes(f.size)+'</strong></div>';
+ });
+ html+='<p class="mut">Deleting is Recycle-Bin-only and always asks first — in the Windows app. Nothing here has been deleted.</p>';
+ $('dupOut').innerHTML=html;
+}
+$('pickFolder').addEventListener('click',function(){
+ if(native&&Neutralino.os.showFolderDialog){
+  Neutralino.os.showFolderDialog('Choose a folder to scan').then(function(dir){
+   if(!dir)return;
+   $('folderOut').innerHTML='<p class="mut">Scanning '+esc(dir)+' …</p>';
+   var script='$root="'+dir.replace(/"/g,'')+'";$skipped=0;$files=Get-ChildItem -LiteralPath $root -Recurse -File -ErrorAction SilentlyContinue -ErrorVariable +errs;'+
+    '$out=$files|ForEach-Object{@{path=$_.FullName.Substring($root.Length).TrimStart("\\");name=$_.Name;size=$_.Length;modified=[int64](($_.LastWriteTime.ToUniversalTime())-(Get-Date "1970-01-01")).TotalMilliseconds}};'+
+    '@{files=@($out);skipped=@($errs).Count}|ConvertTo-Json -Compress -Depth 4';
+   runPS(script).then(function(r){renderFolderScan(r.files||[],dir,r.skipped||0);})
+    .catch(function(e){$('folderOut').innerHTML='<div class="notice warn">Scan failed: '+esc(e.message)+'</div>';});
+  }).catch(function(){});
+ }else{$('dirInput').click();}
+});
+$('dirInput').addEventListener('change',function(e){
+ var list=Array.prototype.slice.call(e.target.files||[]);
+ if(!list.length)return;
+ var root=(list[0].webkitRelativePath||'folder').split('/')[0];
+ var files=list.map(function(f){return{path:(f.webkitRelativePath||f.name).split('/').slice(1).join('/')||f.name,
+  name:f.name,size:f.size,modified:f.lastModified};});
+ renderFolderScan(files,root+' (picked in your browser)',0);
+ searchIndex=files.map(function(f){return{name:f.name,path:f.path,size:f.size};});
+ $('indexStatus').textContent=searchIndex.length.toLocaleString()+' files indexed from '+root+'.';
+});
+
+/* ---------- Search ---------- */
+$('buildIndex').addEventListener('click',function(){
+ if(!native){
+  if(searchIndex.length){$('indexStatus').textContent=searchIndex.length.toLocaleString()+' files already indexed from your picked folder.';return;}
+  $('indexStatus').textContent='Pick a folder in “Folder sizes” first — Calm PC indexes it here instantly. The Windows app indexes Documents, Desktop, Downloads, Pictures and Music.';
+  return;
+ }
+ $('indexStatus').textContent='Indexing your folders…';
+ var script='$roots=@("$env:USERPROFILE\\Documents","$env:USERPROFILE\\Desktop","$env:USERPROFILE\\Downloads","$env:USERPROFILE\\Pictures","$env:USERPROFILE\\Music");'+
+  '$out=@();foreach($r in $roots){if(Test-Path $r){$out+=Get-ChildItem -LiteralPath $r -Recurse -File -ErrorAction SilentlyContinue|ForEach-Object{@{name=$_.Name;path=$_.FullName;size=$_.Length}}}};'+
+  '@{files=@($out)}|ConvertTo-Json -Compress -Depth 3';
+ runPS(script).then(function(r){searchIndex=r.files||[];
+  $('indexStatus').textContent=searchIndex.length.toLocaleString()+' files indexed. Type to search instantly.';})
+  .catch(function(e){$('indexStatus').textContent='Index failed: '+e.message;});
+});
+$('searchBox').addEventListener('input',function(e){
+ var q=e.target.value;
+ if(!q.trim()){$('searchOut').innerHTML='';return;}
+ if(!searchIndex.length){$('searchOut').innerHTML='<p class="mut">Index your folders first (button above).</p>';return;}
+ var t0=performance.now(),hits=C.searchNames(searchIndex,q,100),ms=Math.max(1,Math.round(performance.now()-t0));
+ $('searchOut').innerHTML='<p class="mut">'+hits.length+' result(s) in '+ms+' ms — local only, no web, no Store suggestions.</p>'+
+  hits.map(function(h){return '<div class="row"><div style="flex:1"><strong>'+esc(h.name)+'</strong><br><small>'+esc(h.path)+'</small></div><strong>'+C.formatBytes(h.size)+'</strong></div>';}).join('');
+});
+
+/* ---------- Startup ---------- */
+function startupScript(){
+ return '$out=@();$keys=@("HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run","HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run");'+
+ 'foreach($k in $keys){if(Test-Path $k){(Get-ItemProperty $k).PSObject.Properties|Where-Object{$_.Name -notmatch "^PS"}|ForEach-Object{$out+=@{name=$_.Name;command=[string]$_.Value}}}};'+
+ '$folders=@("$env:APPDATA\\Microsoft\\Windows\\Start Menu\\Programs\\Startup","$env:ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Startup");'+
+ 'foreach($f in $folders){if(Test-Path $f){Get-ChildItem $f -File -ErrorAction SilentlyContinue|ForEach-Object{$out+=@{name=$_.BaseName;command=$_.FullName}}}};'+
+ '@($out)|ConvertTo-Json -Compress';
+}
+function renderStartup(list){
+ var html=sampleNote();
+ if(!list.length)html+='<p class="mut">No startup apps found. Very calm.</p>';
+ list.forEach(function(s){
+  var imp=C.startupImpact(s.name,s.command);
+  html+='<div class="row"><div style="flex:1"><strong>'+esc(s.name)+'</strong> '+
+   '<span class="badge '+imp.level.toLowerCase()+'">'+imp.level+' impact</span>'+
+   '<br><small>'+esc(s.command)+'</small><br>'+esc(imp.why)+'</div></div>';
+ });
+ html+='<div class="btnrow"><button class="btn blue" data-settings="ms-settings:startupapps">Turn startup apps on/off in Settings</button></div>';
+ $('startupOut').innerHTML=html;
+}
+$('loadStartup').addEventListener('click',function(){
+ if(!native){renderStartup(SAMPLE.startup);return;}
+ $('startupOut').innerHTML='<p class="mut">Reading startup apps…</p>';
+ runPS(startupScript()).then(function(list){renderStartup(Array.isArray(list)?list:[list]);})
+  .catch(function(e){$('startupOut').innerHTML='<div class="notice warn">'+esc(e.message)+'</div>';});
+});
+
+/* ---------- Premium screen (honest, never a dead end) ---------- */
+(function(){
+ var el=$('premiumAction');
+ if(premium){
+  el.innerHTML='<div class="notice"><strong>This is the Premium edition</strong> — everything is unlocked, no ads. Your tools are below.</div>';
+  $('premiumTools').hidden=false;return;
+ }
+ var addon=cfg.addonStoreId,separate=cfg.separatePremiumStoreId;
+ if(addon||separate){
+  el.innerHTML='<div class="btnrow">'+
+   (addon?'<button class="btn gold" id="buyAddon">Get Premium add-on — $0.99</button>':'')+
+   (separate?'<button class="btn" id="buySeparate">Or get the separate Premium app — $0.99</button>':'')+
+   '</div><p>Pay once, yours forever. No subscription.</p>';
+  if(addon)$('buyAddon').addEventListener('click',function(){openSettings('ms-windows-store://pdp/?productid='+addon);});
+  if(separate)$('buySeparate').addEventListener('click',function(){openSettings('ms-windows-store://pdp/?productid='+separate);});
+ }else{
+  el.innerHTML='<div class="notice"><strong>Premium is coming soon — $0.99 one-off.</strong> '+
+   'It will be available two ways: an in-app add-on here, and a separate '+
+   '“OCHAGWU Calm PC Premium” app you pay for once and download directly. '+
+   'There is nothing to buy and no charge today — everything in the free '+
+   'version above keeps working. Check back after the next update.</div>';
+ }
+})();
+
+/* Premium: theme schedule + battery report */
+$('themeNow').addEventListener('click',function(){
+ var theme=C.themeForHour(new Date().getHours(),Number($('lightFrom').value),Number($('darkFrom').value));
+ var v=theme==='light'?1:0;
+ var script='$p="HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize";'+
+  'Set-ItemProperty -Path $p -Name AppsUseLightTheme -Value '+v+' -Type DWord;'+
+  'Set-ItemProperty -Path $p -Name SystemUsesLightTheme -Value '+v+' -Type DWord;@{ok=$true}|ConvertTo-Json -Compress';
+ var done=function(){$('themeStatus').textContent='Theme set to '+theme+' for this hour.';};
+ if(native)runPS(script).then(done).catch(function(e){$('themeStatus').textContent='Could not set theme: '+e.message;});
+ else{$('themeStatus').textContent='Preview: at this hour your schedule chooses '+theme+'. The Windows app applies it.';}
+});
+$('batteryBtn').addEventListener('click',function(){
+ if(!native){
+  $('batteryOut').innerHTML='<div class="notice warn"><strong>Sample data</strong> — the Windows app reads your real battery and background apps.</div>'+
+   '<div class="row"><div style="flex:1"><strong>Battery</strong><br><small>Sample: 82% · plugged in · health reporting varies by laptop maker</small></div></div>'+
+   '<div class="row"><div style="flex:1"><strong>Heaviest background apps (sample)</strong><br><small>Teams 640 MB · Edge 512 MB · Spotify 388 MB</small></div></div>';
+  return;
+ }
+ $('batteryOut').innerHTML='<p class="mut">Reading battery and background apps…</p>';
+ var script='$b=Get-CimInstance Win32_Battery -ErrorAction SilentlyContinue|Select-Object -First 1;'+
+  '$p=Get-Process|Sort-Object WorkingSet64 -Descending|Select-Object -First 8|ForEach-Object{@{name=$_.ProcessName;mb=[math]::Round($_.WorkingSet64/1MB)}};'+
+  '@{battery=$(if($b){@{charge=$b.EstimatedChargeRemaining;status=$b.BatteryStatus}}else{$null});processes=@($p)}|ConvertTo-Json -Compress -Depth 4';
+ runPS(script).then(function(r){
+  var html='<div class="row"><div style="flex:1"><strong>Battery</strong><br><small>'+
+   (r.battery?r.battery.charge+'% charge':'No battery detected (desktop PC, or Windows is not reporting one). '+
+   'Charge limits are set by your laptop maker — check their app or BIOS; Calm PC will not pretend to control it.')+
+   '</small></div></div><h3>Heaviest apps right now</h3>';
+  (r.processes||[]).forEach(function(p){
+   html+='<div class="row"><div style="flex:1">'+esc(p.name)+'</div><strong>'+p.mb+' MB</strong></div>';});
+  $('batteryOut').innerHTML=html;
+ }).catch(function(e){$('batteryOut').innerHTML='<div class="notice warn">'+esc(e.message)+'</div>';});
+});
+
+/* ---------- Export report ---------- */
+$('exportBtn').addEventListener('click',function(){
+ var text=C.exportReport({generatedAt:new Date().toISOString(),audit:lastAudit,
+  promotions:C.undoPreview(promoValues||{}),undoLog:undoLog()});
+ var blob=new Blob([text],{type:'text/plain'}),a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download='ochagwu-calm-pc-report.txt';a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+});
+})();
+</script>
+</body></html>
