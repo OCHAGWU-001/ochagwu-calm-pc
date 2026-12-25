@@ -160,4 +160,13 @@ t('index.html: F11/Esc, responsive viewport, sample labelled', () => {
   assert.ok(html.includes('Restore all'));
   assert.ok(html.includes('Recycle Bin'));
 });
+t('audit/formatBytes survive junk facts (25 Dec)', () => {
+  assert.strictEqual(C.formatBytes(Infinity), '—');
+  assert.strictEqual(C.trafficLight(NaN), 'unknown');
+  const a = C.audit({ promotionsOn: 99, promotionsTotal: 11, startupCount: -3, diskFreePct: 250 });
+  assert.ok(a.sections.every(x => x.score >= 0 && x.score <= 100));
+  assert.strictEqual(a.sections[0].score, 0);
+  assert.strictEqual(a.sections[2].score, 100);
+  assert.strictEqual(C.audit({ startupCount: NaN, diskFreePct: Infinity }).sections.length, 0);
+});
 console.log('\n' + n + ' tests passed');

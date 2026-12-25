@@ -119,7 +119,7 @@
   function formatBytes(bytes) {
     if (bytes === null || bytes === undefined || isNaN(bytes)) return '—';
     var n = Number(bytes);
-    if (n < 0) return '—';
+    if (!isFinite(n) || n < 0) return '—';
     if (n < 1024) return n + ' B';
     var units = ['KB', 'MB', 'GB', 'TB', 'PB'];
     var v = n / 1024, i = 0;
@@ -128,7 +128,7 @@
   }
 
   function trafficLight(score) { /* 0..100, higher = calmer */
-    if (score === null || score === undefined) return 'unknown';
+    if (score === null || score === undefined || !isFinite(Number(score))) return 'unknown';
     if (score >= 75) return 'green';
     if (score >= 45) return 'amber';
     return 'red';
@@ -140,23 +140,26 @@
   function audit(facts) {
     facts = facts || {};
     var sections = [];
-    if (facts.promotionsTotal) {
-      var calm = facts.promotionsTotal - (facts.promotionsOn || 0);
+    if (facts.promotionsTotal && isFinite(Number(facts.promotionsTotal)) && facts.promotionsTotal > 0) {
+      facts.promotionsTotal = Math.floor(facts.promotionsTotal);
+      facts.promotionsOn = Math.min(facts.promotionsTotal,
+        Math.max(0, Math.floor(Number(facts.promotionsOn) || 0)));
+      var calm = facts.promotionsTotal - facts.promotionsOn;
       var s1 = Math.round(100 * calm / facts.promotionsTotal);
       sections.push({ id: 'promotions', title: 'Promotions & suggestions', score: s1,
         light: trafficLight(s1),
         detail: calm + ' of ' + facts.promotionsTotal + ' promotion settings are calm' +
           (facts.promotionsOn ? '; ' + facts.promotionsOn + ' still on.' : '.') });
     }
-    if (facts.startupCount !== null && facts.startupCount !== undefined) {
-      var c = facts.startupCount;
+    if (facts.startupCount !== null && facts.startupCount !== undefined && isFinite(Number(facts.startupCount))) {
+      var c = Math.max(0, Math.floor(Number(facts.startupCount) || 0));
       var s2 = c <= 5 ? 100 : c <= 10 ? 80 : c <= 18 ? 55 : c <= 28 ? 35 : 15;
       sections.push({ id: 'startup', title: 'Startup load', score: s2, light: trafficLight(s2),
         detail: c + ' app' + (c === 1 ? '' : 's') + ' start with Windows' +
           (c > 10 ? ' — trimming the heaviest can make sign-in feel faster.' : '.') });
     }
-    if (facts.diskFreePct !== null && facts.diskFreePct !== undefined) {
-      var f = facts.diskFreePct;
+    if (facts.diskFreePct !== null && facts.diskFreePct !== undefined && isFinite(Number(facts.diskFreePct))) {
+      var f = Math.min(100, Math.max(0, Number(facts.diskFreePct) || 0));
       var s3 = f >= 25 ? 100 : f >= 15 ? 80 : f >= 8 ? 50 : f >= 3 ? 25 : 5;
       sections.push({ id: 'disk', title: 'Disk breathing room', score: s3, light: trafficLight(s3),
         detail: f.toFixed(1) + '% of your main drive is free' +
