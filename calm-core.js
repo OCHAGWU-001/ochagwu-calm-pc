@@ -176,13 +176,21 @@
   function aggregateFiles(files, topN) {
     topN = topN || 15;
     var folders = {}, total = 0, count = 0;
-    var sorted = (files || []).slice().sort(function (a, b) { return b.size - a.size; });
+    // A corrupt scan entry (negative/NaN size, null row) must not poison
+    // the total or push a folder past 100% of it.
+    var sizeOf = function (f) {
+      var s = Number(f && f.size);
+      return isFinite(s) && s > 0 ? s : 0;
+    };
+    var sorted = (files || []).slice()
+      .sort(function (a, b) { return sizeOf(b) - sizeOf(a); });
     (files || []).forEach(function (f) {
-      total += f.size || 0; count++;
-      var parts = String(f.path).split(/[\\/]+/).filter(Boolean);
+      f = f || {};
+      total += sizeOf(f); count++;
+      var parts = String(f.path || '').split(/[\\/]+/).filter(Boolean);
       var folder = parts.length > 1 ? parts[0] : '(files in this folder)';
       if (!folders[folder]) folders[folder] = { name: folder, size: 0, files: 0 };
-      folders[folder].size += f.size || 0; folders[folder].files++;
+      folders[folder].size += sizeOf(f); folders[folder].files++;
     });
     var topFolders = Object.keys(folders).map(function (k) { return folders[k]; })
       .sort(function (a, b) { return b.size - a.size; }).slice(0, topN);

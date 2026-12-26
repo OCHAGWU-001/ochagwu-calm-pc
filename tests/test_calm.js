@@ -169,4 +169,17 @@ t('audit/formatBytes survive junk facts (25 Dec)', () => {
   assert.strictEqual(a.sections[2].score, 100);
   assert.strictEqual(C.audit({ startupCount: NaN, diskFreePct: Infinity }).sections.length, 0);
 });
+t('aggregateFiles survives corrupt scan entries (26 Dec)', () => {
+  const agg = C.aggregateFiles([
+    { path: 'Docs/a.txt', size: 100 },
+    { path: 'Docs/b.txt', size: -50 },
+    { path: 'Pics/c.jpg', size: NaN },
+    null
+  ], 5);
+  assert.strictEqual(agg.totalBytes, 100);
+  assert.strictEqual(agg.fileCount, 4);
+  assert.ok(agg.topFolders.every(f => f.pct >= 0 && f.pct <= 100));
+  assert.strictEqual(agg.topFolders[0].name, 'Docs');
+  assert.strictEqual(agg.topFolders[0].pct, 100);
+});
 console.log('\n' + n + ' tests passed');
