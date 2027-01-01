@@ -175,7 +175,7 @@
      (by immediate child of rootLabel) and top files. Paths use / or \. */
   function aggregateFiles(files, topN) {
     topN = topN || 15;
-    var folders = {}, total = 0, count = 0;
+    var folders = Object.create(null), total = 0, count = 0; /* null-prototype: a folder literally named __proto__ must not pollute Object.prototype */
     // A corrupt scan entry (negative/NaN size, null row) must not poison
     // the total or push a folder past 100% of it.
     var sizeOf = function (f) {
@@ -202,11 +202,16 @@
   /* Instant filename search over an in-memory index [{name,path,size}].
      Exact-prefix hits first, then substring; case-insensitive. */
   function searchNames(index, query, limit) {
-    limit = limit || 100;
-    var q = String(query || '').trim().toLowerCase();
+    limit = Math.floor(Number(limit));
+    if (!isFinite(limit) || limit < 1) limit = 100;
+    if (limit > 500) limit = 500;
+    var rawQuery = String(query || '');
+    if (rawQuery.length > 200) return []; /* cap over-long input before scanning */
+    var q = rawQuery.trim().toLowerCase();
     if (!q) return [];
     var prefix = [], contains = [];
     for (var i = 0; i < (index || []).length; i++) {
+      if (!index[i]) continue; /* corrupt scan row must not crash search */
       var name = String(index[i].name || '').toLowerCase();
       if (name.indexOf(q) === 0) prefix.push(index[i]);
       else if (name.indexOf(q) !== -1) contains.push(index[i]);
@@ -253,9 +258,9 @@
   /* Premium: duplicate candidates (same name+size, or same size when
      name differs only by " (1)"-style suffix) and large old files. */
   function duplicateCandidates(files) {
-    var groups = {};
+    var groups = Object.create(null); /* __proto__ filenames must not pollute Object.prototype */
     (files || []).forEach(function (f) {
-      if (!f.size) return;
+      if (!f || !isFinite(Number(f.size)) || Number(f.size) <= 0) return;
       var base = String(f.name || '').toLowerCase().replace(/\s*\(\d+\)(?=\.[^.]+$|$)/, '');
       var key = base + '|' + f.size;
       (groups[key] = groups[key] || []).push(f);

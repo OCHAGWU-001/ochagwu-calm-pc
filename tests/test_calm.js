@@ -182,4 +182,13 @@ t('aggregateFiles survives corrupt scan entries (26 Dec)', () => {
   assert.strictEqual(agg.topFolders[0].name, 'Docs');
   assert.strictEqual(agg.topFolders[0].pct, 100);
 });
+t('prototype-pollution + input caps (1 Jan 2027)', () => {
+  const agg = C.aggregateFiles([{ path: '__proto__/evil.txt', size: 10 }, { path: 'Docs/a.txt', size: 5 }], 5);
+  assert.strictEqual({}.size, undefined, 'Object.prototype not polluted by __proto__ folder');
+  assert.strictEqual(agg.topFolders[0].name, '__proto__');
+  assert.deepStrictEqual(C.searchNames([{ name: 'a.txt' }, null], 'x'.repeat(201)), []);
+  assert.strictEqual(C.searchNames([null, { name: 'invoice.pdf' }], 'invoice')[0].name, 'invoice.pdf');
+  assert.strictEqual(C.duplicateCandidates([null, { name: '__proto__', size: 7 }, { name: '__proto__', size: 7 }]).length, 1);
+  assert.strictEqual({}.wastedBytes, undefined);
+});
 console.log('\n' + n + ' tests passed');
