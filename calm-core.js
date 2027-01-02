@@ -276,8 +276,12 @@
     minAgeDays = minAgeDays || 180;
     var cutoff = (nowMs || Date.now()) - minAgeDays * 86400000;
     return (files || []).filter(function (f) {
-      return f.size >= minBytes && f.modified && f.modified < cutoff;
-    }).sort(function (a, b) { return b.size - a.size; });
+      /* Corrupt scan rows (null, NaN size/modified) must not crash the
+         Premium large-file scan, matching duplicateCandidates. */
+      return f && isFinite(Number(f.size)) && Number(f.size) >= minBytes &&
+        isFinite(Number(f.modified)) && Number(f.modified) > 0 &&
+        Number(f.modified) < cutoff;
+    }).sort(function (a, b) { return Number(b.size) - Number(a.size); });
   }
 
   /* Premium auto light/dark: should the theme be light at this hour? */

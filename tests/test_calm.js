@@ -191,4 +191,13 @@ t('prototype-pollution + input caps (1 Jan 2027)', () => {
   assert.strictEqual(C.duplicateCandidates([null, { name: '__proto__', size: 7 }, { name: '__proto__', size: 7 }]).length, 1);
   assert.strictEqual({}.wastedBytes, undefined);
 });
+t('largeOldFiles survives corrupt scan rows (2 Jan 2027)', () => {
+  const now = Date.now(), old = now - 400 * 86400000;
+  const files = [null, { name: 'a.bin', size: 200 * 1024 * 1024, modified: old },
+    { name: 'b.bin', size: NaN, modified: old },
+    { name: 'c.bin', size: 300 * 1024 * 1024, modified: 'junk' },
+    { name: 'd.bin', size: 150 * 1024 * 1024, modified: old }];
+  const out = C.largeOldFiles(files, now);
+  assert.deepStrictEqual(out.map(f => f.name), ['a.bin', 'd.bin']);
+});
 console.log('\n' + n + ' tests passed');
